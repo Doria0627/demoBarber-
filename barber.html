@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Fade Barbershop | Laredo, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #080c12;
+    --deep: #0d1523;
+    --card: #111c2e;
+    --border: #1a2d48;
+    --blue: #1a6fff;
+    --blue-glow: #1a6fff44;
+    --blue-light: #4d8fff;
+    --silver: #a8b8cc;
+    --white: #e8eef6;
+    --gold: #c9a84c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(8,12,18,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 40px #000a; }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue);
+    color: #fff !important;
+    padding: .55rem 1.4rem;
+    border-radius: 4px;
+    transition: background .25s, box-shadow .25s !important;
+  }
+  .nav-cta:hover { background: var(--blue-light) !important; box-shadow: 0 0 20px var(--blue-glow); }
+
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5%;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, #0a2a5e55 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, #1a6fff22 0%, transparent 55%),
+      linear-gradient(135deg, #080c12 0%, #0d1a30 60%, #080c12 100%);
+  }
+
+  /* Animated grid */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black 0%, transparent 70%);
+    opacity: 0.4;
+  }
+
+  /* Scissors deco */
+  .hero-deco {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.06;
+    font-size: 28vw;
+    line-height: 1;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(-50%) rotate(-15deg)} 50%{transform:translateY(-53%) rotate(-12deg)} }
+
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+    animation: fadeUp .9s ease both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue);
+    color: var(--blue-light);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: .4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .9s .1s ease both;
+  }
+  .hero-badge::before { content:''; width:6px; height:6px; background:var(--blue); border-radius:50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    line-height: .95;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp .9s .2s ease both;
+  }
+  h1 .accent { color: var(--blue); }
+  h1 .line2 { display: block; }
+
+  .hero-sub {
+    margin-top: 1.4rem;
+    font-size: 1.1rem;
+    color: var(--silver);
+    line-height: 1.7;
+    max-width: 500px;
+    font-weight: 300;
+    animation: fadeUp .9s .3s ease both;
+  }
+
+  .hero-actions {
+    margin-top: 2.2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp .9s .4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+    padding: .9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background .25s, box-shadow .25s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: translateX(-100%);
+    transition: transform .5s;
+  }
+  .btn-primary:hover::after { transform: translateX(100%); }
+  .btn-primary:hover { background: var(--blue-light); box-shadow: 0 0 30px var(--blue-glow); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: .95rem;
+    font-weight: 500;
+    padding: .9rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color .25s, background .25s, transform .2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--blue); background: var(--blue-glow); transform: translateY(-2px); }
+
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp .9s .5s ease both;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .stat-num span { color: var(--blue); }
+  .stat-label { font-size: .78rem; color: var(--silver); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 6rem 5%;
+    background: var(--deep);
+    position: relative;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: .8rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--silver);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    transform: scaleX(0);
+    transition: transform .4s;
+  }
+  .service-card:hover { border-color: var(--blue); transform: translateY(-6px); box-shadow: 0 20px 60px #000a, 0 0 30px var(--blue-glow); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: .5rem;
+  }
+
+  .service-desc {
+    font-size: .88rem;
+    color: var(--silver);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--blue-light);
+    letter-spacing: 1px;
+  }
+
+  .service-duration {
+    font-size: .78rem;
+    color: var(--silver);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: .3rem .7rem;
+    border-radius: 4px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 6rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Barber pole SVG deco */
+  .about-img-wrap svg { width: 60%; opacity: .15; }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--blue);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 40px #1a6fff55;
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .about-badge-label { font-size: .75rem; letter-spacing: 1px; opacity: .85; }
+
+  .about-line {
+    width: 60px;
+    height: 3px;
+    background: var(--blue);
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    margin-bottom: 1.4rem;
+  }
+
+  .about-text p {
+    color: var(--silver);
+    font-size: .97rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .perks {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    font-size: .92rem;
+    color: var(--silver);
+  }
+  .perk::before {
+    content: '';
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue);
+    border-radius: 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a6fff' stroke-width='2.5'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 13px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 6rem 5%;
+    background: var(--deep);
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .testi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color .3s, transform .3s;
+  }
+  .testi-card:hover { border-color: var(--blue); transform: translateY(-4px); }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .testi-text {
+    font-size: .93rem;
+    color: var(--silver);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+  }
+
+  .testi-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--blue-glow);
+    border: 2px solid var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--blue-light);
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-weight: 600;
+    font-size: .92rem;
+  }
+  .testi-role {
+    font-size: .78rem;
+    color: var(--silver);
+    margin-top: .15rem;
+  }
+
+  /* ── BOOKING ── */
+  #booking {
+    padding: 6rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, #0a2a5e33 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .booking-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .booking-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .booking-info p {
+    color: var(--silver);
+    font-size: .97rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .hours {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    margin-top: 1.5rem;
+  }
+
+  .hour-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .88rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--silver);
+  }
+  .hour-row .day { font-weight: 500; color: var(--white); }
+  .hour-row .open { color: var(--blue-light); }
+
+  .booking-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.5rem;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    margin-bottom: .4rem;
+  }
+
+  .form-sub {
+    color: var(--silver);
+    font-size: .85rem;
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: .5rem;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .85rem 1rem;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: .93rem;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow); }
+  .form-input::placeholder { color: #445; }
+
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a8b8cc' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+  }
+  .form-select option { background: var(--card); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-book {
+    width: 100%;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    cursor: pointer;
+    margin-top: .5rem;
+    transition: background .25s, box-shadow .25s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-book::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: translateX(-100%);
+    transition: transform .5s;
+  }
+  .btn-book:hover::after { transform: translateX(100%); }
+  .btn-book:hover { background: var(--blue-light); box-shadow: 0 0 30px var(--blue-glow); transform: translateY(-2px); }
+
+  .wa-btn {
+    width: 100%;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: .85rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: .93rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: .8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    text-decoration: none;
+    transition: background .25s, transform .2s;
+  }
+  .wa-btn:hover { background: #1db954; transform: translateY(-2px); }
+
+  /* ── SUCCESS MSG ── */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+  .success-msg.show { display: block; animation: fadeUp .5s ease; }
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: .5rem; }
+  .success-msg p { color: var(--silver); font-size: .92rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 5rem 5%;
+    background: var(--deep);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .contact-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    transition: border-color .3s, transform .3s;
+  }
+  .contact-block:hover { border-color: var(--blue); transform: translateY(-4px); }
+
+  .contact-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-block h4 {
+    font-size: .75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: .5rem;
+  }
+
+  .contact-block p, .contact-block a {
+    color: var(--silver);
+    font-size: .93rem;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: color .25s;
+  }
+  .contact-block a:hover { color: var(--white); }
+
+  .socials {
+    display: flex;
+    gap: .8rem;
+    margin-top: 1rem;
+  }
+
+  .social-link {
+    width: 38px;
+    height: 38px;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: border-color .25s, background .25s, transform .2s;
+    color: var(--silver);
+  }
+  .social-link:hover { border-color: var(--blue); background: var(--blue-glow); transform: translateY(-3px); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--blue); }
+
+  footer p {
+    font-size: .78rem;
+    color: var(--silver);
+  }
+
+  /* ── FLOATING WA ── */
+  .float-wa {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 58px;
+    height: 58px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 6px 30px #25d36655;
+    z-index: 200;
+    transition: transform .25s, box-shadow .25s;
+    animation: floatBtn 3s ease-in-out infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 40px #25d36688; }
+  @keyframes floatBtn { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  .float-wa-tooltip {
+    position: absolute;
+    right: 68px;
+    background: #222;
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: .4rem .8rem;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+  }
+  .float-wa:hover .float-wa-tooltip { opacity: 1; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 5%;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge { right: 0; bottom: -1rem; }
+    .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; top: 60px; background: var(--ink); align-items: center; justify-content: center; gap: 2rem; z-index: 99; }
+    .hamburger { display: flex; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Elite<span>.</span>Fade</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-deco">✂</div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Laredo, Texas · Est. 2018</div>
+    <h1>
+      Sharp Cuts.<br>
+      <span class="accent line2">Elite</span> Results.
+    </h1>
+    <p class="hero-sub">
+      Laredo's premier barbershop — where precision meets style. Walk out looking like the best version of yourself, every time. <em>Sin excusas.</em>
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">
+        ✂ Book Appointment
+      </a>
+      <a href="#services" class="btn-outline">
+        View Services →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">2K<span>+</span></span>
+        <span class="stat-label">Happy Clients</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6<span>+</span></span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5<span>★</span></span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="reveal">
+    <span class="section-tag">// What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Every cut is crafted with intention. No rushed jobs, no bad fades — only clean work you can be proud of.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">💈</div>
+      <div class="service-name">Classic Haircut</div>
+      <p class="service-desc">Precision scissor or clipper cut tailored to your head shape and style. Includes wash, cut, and style.</p>
+      <div class="service-footer">
+        <span class="service-price">$25</span>
+        <span class="service-duration">45 min</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="popular-badge">⭐ Popular</div>
+      <div class="service-icon">🪒</div>
+      <div class="service-name">Fade + Beard</div>
+      <p class="service-desc">Signature skin fade paired with a sharp beard trim and lineup. The full package that speaks for itself.</p>
+      <div class="service-footer">
+        <span class="service-price">$40</span>
+        <span class="service-duration">60 min</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Full Service</div>
+      <p class="service-desc">Haircut + beard design + hot towel shave + scalp massage. The VIP experience — porque te lo mereces.</p>
+      <div class="service-footer">
+        <span class="service-price">$60</span>
+        <span class="service-duration">90 min</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.3s">
+      <div class="service-icon">👶</div>
+      <div class="service-name">Kids Cut</div>
+      <p class="service-desc">Gentle, patient cuts for boys 12 and under. We make sure they look clean without the fuss.</p>
+      <div class="service-footer">
+        <span class="service-price">$18</span>
+        <span class="service-duration">30 min</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.4s">
+      <div class="service-icon">🧔</div>
+      <div class="service-name">Beard Trim</div>
+      <p class="service-desc">Shape, define, and line up your beard with expert hands. Straight edges guaranteed every time.</p>
+      <div class="service-footer">
+        <span class="service-price">$20</span>
+        <span class="service-duration">30 min</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.5s">
+      <div class="service-icon">🔥</div>
+      <div class="service-name">Color + Design</div>
+      <p class="service-desc">Hair coloring, highlights, or custom hair art. Stand out from the crowd with a style that's uniquely yours.</p>
+      <div class="service-footer">
+        <span class="service-price">From $35</span>
+        <span class="service-duration">Varies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-wrap">
+      <svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+        <rect x="80" y="0" width="40" height="400" rx="20" fill="#1a6fff" opacity=".6"/>
+        <rect x="80" y="0" width="40" height="400" rx="20" fill="white" opacity=".08"/>
+        <g>
+          <rect x="80" y="0" width="40" height="60" fill="#ff3333" opacity=".7"/>
+          <rect x="80" y="60" width="40" height="60" fill="white" opacity=".7"/>
+          <rect x="80" y="120" width="40" height="60" fill="#1155cc" opacity=".7"/>
+          <rect x="80" y="180" width="40" height="60" fill="#ff3333" opacity=".7"/>
+          <rect x="80" y="240" width="40" height="60" fill="white" opacity=".7"/>
+          <rect x="80" y="300" width="40" height="60" fill="#1155cc" opacity=".7"/>
+          <rect x="80" y="360" width="40" height="40" fill="#ff3333" opacity=".7"/>
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,60" dur="2s" repeatCount="indefinite"/>
+        </g>
+        <rect x="68" y="0" width="64" height="400" rx="32" fill="none" stroke="white" stroke-width="4" opacity=".2"/>
+        <circle cx="100" cy="0" r="18" fill="#a8b8cc" opacity=".5"/>
+        <circle cx="100" cy="400" r="18" fill="#a8b8cc" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">6+</div>
+      <div class="about-badge-label">Years Cutting</div>
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <span class="section-tag">// Our Story</span>
+    <div class="about-line"></div>
+    <h2>More Than a Haircut.<br>It's a Standard.</h2>
+    <p>Elite Fade Barbershop was built on one principle: every client deserves the best. Founded right here in Laredo, TX, we've been serving our community with clean cuts and a welcoming chair since 2018.</p>
+    <p>Our barbers don't just cut hair — they craft confidence. Whether you're coming in for a quick cleanup or the full VIP treatment, you leave looking sharp and feeling ready to take on the day.</p>
+    <p><em>"Aquí no hay cortes a medias."</em> We take pride in what we do, and it shows in every fade.</p>
+    <div class="perks">
+      <div class="perk">Walk-ins welcome, appointments preferred</div>
+      <div class="perk">Licensed & experienced barbers</div>
+      <div class="perk">Clean, modern environment</div>
+      <div class="perk">Serving Laredo families for 6+ years</div>
+      <div class="perk">Satisfaction guaranteed — always</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="reveal" style="text-align:center">
+    <span class="section-tag">// What Clients Say</span>
+    <h2 class="section-title">Real Reviews. Real Results.</h2>
+    <p class="section-sub" style="margin:0 auto">Don't take our word for it — hear from the people who sit in our chair every week.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Best barbershop in Laredo, hands down. I've been coming here for two years and they never miss. My fade is always clean and the vibe is always right. This is the only place I trust with my hair."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MG</div>
+        <div>
+          <div class="testi-name">Marco G.</div>
+          <div class="testi-role">Regular client · 2 years</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.15s">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I brought my son here for the first time and he was nervous. The barber made him feel super comfortable and gave him the cleanest cut he's ever had. We're definitely coming back. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">LV</div>
+        <div>
+          <div class="testi-name">Laura V.</div>
+          <div class="testi-role">Client · Laredo, TX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.3s">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Got the Full Service before my interview and I felt like a completely different person. Sharp, clean, professional. I got the job. Part of the credit goes to Elite Fade. No joke — this place is elite."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JR</div>
+        <div>
+          <div class="testi-name">Jose R.</div>
+          <div class="testi-role">Client · Laredo, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <div class="booking-bg"></div>
+  <div class="booking-inner">
+    <div class="booking-info reveal">
+      <span class="section-tag">// Reserve Your Spot</span>
+      <h2>Ready to Look<br><span style="color:var(--blue)">Your Best?</span></h2>
+      <p>Book your appointment online in under 60 seconds. No waiting, no guessing — just show up and get that fresh cut.</p>
+
+      <div class="hours">
+        <div class="hour-row">
+          <span class="day">Mon – Fri</span>
+          <span class="open">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Saturday</span>
+          <span class="open">8:00 AM – 6:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Sunday</span>
+          <span style="color:#666">Closed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form reveal" style="transition-delay:.15s">
+      <div id="formWrap">
+        <div class="form-title">Book Appointment</div>
+        <p class="form-sub">Fill out below — we'll confirm via WhatsApp or call.</p>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Carlos Hernandez" id="fname">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="(956) 000-0000" id="fphone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Day</label>
+            <input type="date" class="form-input" id="fdate">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Service</label>
+          <select class="form-select" id="fservice">
+            <option value="">Select a service...</option>
+            <option>Classic Haircut — $25</option>
+            <option>Fade + Beard — $40</option>
+            <option>Full Service (VIP) — $60</option>
+            <option>Kids Cut — $18</option>
+            <option>Beard Trim — $20</option>
+            <option>Color + Design — From $35</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <input type="text" class="form-input" placeholder="Any specific requests?" id="fnotes">
+        </div>
+
+        <button class="btn-book" onclick="submitForm()">✂ Confirm Booking</button>
+
+        <a href="https://wa.me/19560000000?text=Hi!%20I'd%20like%20to%20book%20an%20appointment%20at%20Elite%20Fade%20Barbershop." target="_blank" class="wa-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message Us on WhatsApp
+        </a>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✅</div>
+        <h3>You're Booked!</h3>
+        <p>We'll reach out to confirm your appointment shortly. See you soon — show up fresh, leave elite.</p>
+        <br>
+        <a href="https://wa.me/19560000000" target="_blank" class="wa-btn" style="max-width:280px;margin:0 auto">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="reveal" style="text-align:center">
+    <span class="section-tag">// Find Us</span>
+    <h2 class="section-title">Come See Us</h2>
+    <p class="section-sub" style="margin:0 auto">We're right here in Laredo. Stop by, call us, or send a message — we'll get you taken care of.</p>
+  </div>
+
+  <div class="contact-inner">
+    <div class="contact-block reveal">
+      <div class="contact-icon">📍</div>
+      <h4>Location</h4>
+      <p>1234 Guadalupe St<br>Laredo, TX 78040<br><br><a href="https://maps.google.com" target="_blank">Get Directions →</a></p>
+    </div>
+
+    <div class="contact-block reveal" style="transition-delay:.1s">
+      <div class="contact-icon">📞</div>
+      <h4>Phone</h4>
+      <p><a href="tel:+19560000000">(956) 000-0000</a><br><br>
+      <a href="https://wa.me/19560000000" target="_blank">WhatsApp Us →</a></p>
+    </div>
+
+    <div class="contact-block reveal" style="transition-delay:.2s">
+      <div class="contact-icon">🌐</div>
+      <h4>Follow Us</h4>
+      <p>Stay up to date with our latest cuts and specials.</p>
+      <div class="socials">
+        <a href="#" class="social-link" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-link" title="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" title="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.23 8.23 0 004.8 1.54V6.78a4.85 4.85 0 01-1.03-.09z"/></svg>
+        </a>
+        <a href="https://wa.me/19560000000" class="social-link" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="#hero" class="footer-logo">Elite<span>.</span>Fade Barbershop</a>
+  <p>© 2025 Elite Fade Barbershop · Laredo, TX · All Rights Reserved</p>
+  <p style="color:#334;font-size:.75rem">Built with ❤️ for the community</p>
+</footer>
+
+<!-- ── FLOATING WA ── -->
+<a href="https://wa.me/19560000000?text=Hi!%20I'd%20like%20to%20book%20at%20Elite%20Fade." target="_blank" class="float-wa">
+  <span class="float-wa-tooltip">Book via WhatsApp</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── HAMBURGER ──
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── SET MIN DATE ──
+  const dateInput = document.getElementById('fdate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  // ── FORM SUBMIT ──
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const service = document.getElementById('fservice').value;
+    const date = document.getElementById('fdate').value;
+
+    if (!name || !phone || !service || !date) {
+      // Shake animation on empty fields
+      [fname, fphone, fservice, fdate].forEach(id => {
+        const el = document.getElementById(id) || document.getElementById(id.replace('f','f'));
+        if (el && !el.value.trim()) {
+          el.style.borderColor = '#ff4466';
+          el.style.boxShadow = '0 0 0 3px #ff446633';
+          setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+        }
+      });
+
+      // Re-check by field ID
+      ['fname','fphone','fservice','fdate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) {
+          el.style.borderColor = '#ff4466';
+          el.style.boxShadow = '0 0 0 3px #ff446633';
+          setTimeout(() => { el.style.borderColor=''; el.style.boxShadow=''; }, 2000);
+        }
+      });
+      return;
+    }
+
+    // Build WhatsApp message
+    const msg = encodeURIComponent(`Hi! I'd like to book an appointment at Elite Fade Barbershop.\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n✂️ Service: ${service}\n📅 Date: ${date}`);
+
+    // Show success
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successMsg').classList.add('show');
+
+    // Optional: open WA after short delay
+    setTimeout(() => {
+      window.open(`https://wa.me/19560000000?text=${msg}`, '_blank');
+    }, 800);
+  }
+
+  // ── SMOOTH PARALLAX HERO GRID ──
+  window.addEventListener('scroll', () => {
+    const grid = document.querySelector('.hero-grid');
+    if (grid) grid.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+  });
+</script>
+</body>
+</html>
